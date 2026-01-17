@@ -1,0 +1,6 @@
+body {
+  margin: 0;
+  display: block;
+  place-items: initial; /* Esto quita el centrado forzado de Vite */
+  min-width: 100vw;
+}

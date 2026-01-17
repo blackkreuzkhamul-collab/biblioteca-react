@@ -1,0 +1,4 @@
+.testimonials { padding: 3rem; background-color: white; text-align: center; }
+.testimonials__container { display: flex; gap: 20px; justify-content: center; margin-top: 20px; }
+.testimonials__card { border: 1px solid #ddd; padding: 20px; border-radius: 8px; max-width: 300px; }
+.testimonials__author { font-weight: bold; color: #3498db; }

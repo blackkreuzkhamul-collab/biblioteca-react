@@ -1,0 +1,32 @@
+.filter-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 2rem;
+}
+
+.filter-bar__label {
+  font-weight: bold;
+  color: #7f8c8d;
+}
+
+.filter-bar__options {
+  display: flex;
+  gap: 10px;
+}
+
+.filter-bar__button {
+  padding: 8px 16px;
+  border: 1px solid #3498db;
+  background: white;
+  color: #3498db;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filter-bar__button:hover {
+  background: #3498db;
+  color: white;
+}

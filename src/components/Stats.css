@@ -1,0 +1,9 @@
+.stats {
+  display: flex;
+  justify-content: space-around;
+  padding: 3rem 1rem;
+  background-color: #f8f9fa;
+}
+.stats__item { text-align: center; }
+.stats__number { color: #3498db; font-size: 2.5rem; margin: 0; }
+.stats__label { color: #7f8c8d; font-weight: bold; }
