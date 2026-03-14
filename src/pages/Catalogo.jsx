@@ -1,29 +1,58 @@
-import { useState } from 'react';
-import SearchBar from '../components/SearchBar';
-import FilterBar from '../components/FilterBar';
-import BookCard from '../components/BookCard'; // Importamos el nuevo componente
-import { librosMock } from '../data/libros';
-import './Catalogo.css'; // Crearemos este archivo para la cuadrícula
+import { useEffect, useState } from "react";
+import SearchBar from "../components/SearchBar";
+import FilterBar from "../components/FilterBar";
+import BookCard from "../components/BookCard";
+import "./Catalogo.css";
+import { getCatalogo, buscarLibros, sugerirLibros } from "../services/api";
 
 const Catalogo = () => {
-  const [libros, setLibros] = useState(librosMock);
+  const [libros, setLibros] = useState([]);
+  const [todosLosLibros, setTodosLosLibros] = useState([]);
 
-  const filtrarLibros = (termino) => {
-    const filtrados = librosMock.filter(libro => 
-      libro.titulo.toLowerCase().includes(termino.toLowerCase()) ||
-      libro.autor.toLowerCase().includes(termino.toLowerCase())
-    );
-    setLibros(filtrados);
-  };
+  const filtrarLibros = async (termino) => {
+    try {
+      if (!termino) {
+        setLibros(todosLosLibros);
+        return;
+      }
 
-const filtrarPorCategoria = (cat) => {
-    if (cat === 'Todos') {
-      setLibros(librosMock);
-    } else {
-      const filtrados = librosMock.filter(libro => libro.categoria === cat);
-      setLibros(filtrados);
+      const sugerencias = await sugerirLibros(termino);
+      setLibros(sugerencias);
+
+    } catch (error) {
+      console.error("Error obteniendo sugerencias:", error);
     }
   };
+
+const filtrarPorCategoria = async (cat) => {
+  try {
+    if (cat === "Todos") {
+      const data = await getCatalogo();
+      setLibros(data);
+      return;
+    }
+
+    const resultados = await librosPorCategoria(cat);
+    setLibros(resultados);
+
+  } catch (error) {
+    console.error("Error filtrando categoría:", error);
+  }
+};
+
+  useEffect(() => {
+    const cargarCatalogo = async () => {
+      try {
+        const data = await getCatalogo();
+        setLibros(data);
+        setTodosLosLibros(data);
+      } catch (error) {
+        console.error("Error al cargar el catálogo:", error);
+      }
+    };
+
+    cargarCatalogo();
+  }, []);
 
   return (
     <main className="catalogo">
@@ -32,15 +61,16 @@ const filtrarPorCategoria = (cat) => {
         <SearchBar onSearch={filtrarLibros} />
         <FilterBar onFilterChange={filtrarPorCategoria} />
       </header>
-      
-      {/* Usamos BEM para el contenedor de la lista */}
+
       <section className="catalogo__grid">
         {libros.length > 0 ? (
-          libros.map(libro => (
+          libros.map((libro) => (
             <BookCard key={libro.id} libro={libro} />
           ))
         ) : (
-          <p className="catalogo__empty">No se encontraron libros con ese nombre.</p>
+          <p className="catalogo__empty">
+            No se encontraron libros con ese nombre.
+          </p>
         )}
       </section>
     </main>
